@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ថវិកាអាពាហ៍ពិពាហ៍</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;600&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@500;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e4a47">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="top"><h1 data-t="title"></h1><div class="lang" role="group" aria-label="Language"><button data-l="km">ខ្មែរ</button><button data-l="en">English</button></div></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-budget" data-tab="budget" aria-controls="p-budget"><span class="ic" aria-hidden="true">💰</span><span data-t="tabBudget"></span></button>
+    <button role="tab" id="tab-todo" data-tab="todo" aria-controls="p-todo"><span class="ic" aria-hidden="true">✅</span><span data-t="tabTodo"></span><b id="tbadge"></b></button>
+    <button role="tab" id="tab-settings" data-tab="settings" aria-controls="p-settings"><span class="ic" aria-hidden="true">⚙️</span><span data-t="tabSet"></span></button>
+  </nav>
+  <div id="p-budget" role="tabpanel" aria-labelledby="tab-budget">
+  <div class="setup">
+    <label><span data-t="budget"></span><input id="budget" type="number" min="0" value="12000"></label>
+    <label><span data-t="guests"></span><input id="guests" type="number" min="1" value="150"></label>
+  </div>
+  <div class="band" id="band"></div>
+  <div class="stack" id="stack" role="img" ></div>
+  <div class="legend" id="legend"></div>
+
+  <h2 data-t="where"></h2>
+  <div class="rank" id="rank"></div>
+
+  <h2 data-t="pick"></h2>
+  <div id="cats"></div>
+  <div class="newcat">
+    <input id="newcat">
+    <button class="go" id="addcat" data-t="addcat"></button>
+  </div>
+  </div>
+  <div id="p-todo" role="tabpanel" aria-labelledby="tab-todo" hidden>
+  <div class="prog"><div class="bar"><i id="tbar"></i></div><small id="tcount"></small></div>
+  <div class="newcat todoadd"><input id="ttext"><input id="tdue" type="date"><button class="go" id="tadd" data-t="tadd"></button></div>
+  <div id="todolist"></div>
+
+  </div>
+  <div id="p-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+  <section id="backup"></section>
+  <input type="file" id="rfile" accept=".json,application/json" hidden>
+  <section id="sync"></section>
+  <p class="note" data-t="note"></p>
+  <div class="actions"><button class="go ghost" id="clear" data-t="clear"></button><button class="go" id="install" hidden data-t="install"></button></div>
+  </div>
+</main>
+<script src="app.js"></script>
+<script type="module" src="sync.js"></script>
+</body>
+</html>
